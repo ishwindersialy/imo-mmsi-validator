@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IMO/MMSI Validator</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+    input { width: 100%; padding: 12px; font-size: 18px; box-sizing: border-box; }
+    p { min-height: 24px; }
+  </style>
+</head>
+<body>
+  <h1>IMO/MMSI Validator</h1>
+  <label for="imo">IMO number</label>
+  <input id="imo">
+  <p id="imo-result"></p>
+  <label for="mmsi">MMSI</label>
+  <input id="mmsi" inputmode="numeric">
+  <p id="mmsi-result"></p>
+
+  <script type="module">
+    import { checkImo, checkMmsi } from "./validator.js";
+
+    function connect(id, check) {
+      const box = document.getElementById(id);
+      const output = document.getElementById(id + "-result");
+      box.addEventListener("input", () => {
+        if (box.value.trim() === "") {
+          output.textContent = "";
+          return;
+        }
+        const result = check(box.value);
+        output.textContent = (result.valid ? "✅ " : "❌ ") + result.reason;
+      });
+    }
+
+    connect("imo", checkImo);
+    connect("mmsi", checkMmsi);
+  </script>
+</body>
+</html>
