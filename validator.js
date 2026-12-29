@@ -1,3 +1,5 @@
+import { FLAGS } from "./flags.js";
+
 // IMO number: 7 digits. Multiply the first six by 7,6,5,4,3,2 and add them up.
 // The last digit of that total must equal the 7th digit.
 export function checkImo(input) {
@@ -16,16 +18,6 @@ export function checkImo(input) {
   return { valid: true, reason: "Check digit is correct" };
 }
 
-// Starter list only. Add more from the ITU table of MIDs.
-export const FLAGS = {
-  232: "United Kingdom",
-  419: "India",
-  477: "Hong Kong",
-  531: "Laos",
-  563: "Singapore",
-  636: "Liberia",
-};
-
 // Ship MMSI: 9 digits. The first three (the MID) show the flag.
 export function checkMmsi(input) {
   const digits = input.trim();
@@ -36,6 +28,9 @@ export function checkMmsi(input) {
     return { valid: false, reason: "A ship's MMSI starts with 2 to 7" };
   }
   const mid = digits.slice(0, 3);
-  const flag = FLAGS[mid] ?? "not in my list yet";
+  const flag = FLAGS[mid];
+  if (!flag) {
+    return { valid: false, reason: `MID ${mid} is not allocated in the ITU table` };
+  }
   return { valid: true, reason: `MID ${mid}, flag: ${flag}` };
 }
